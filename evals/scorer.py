@@ -49,6 +49,15 @@ def _accumulate(dst, src):
         dst[key] += src[key]
 
 
+def _macro(metrics):
+    out = {k: sum(m[k] for m in metrics) for k in ("slots", "preds", "TPw", "FP", "FN")}
+    for k in ("timeliness_score", "precision", "recall", "timeliness_f1", "timeliness_f1_at_1"):
+        out[k] = sum(m[k] for m in metrics) / len(metrics)
+    lat = [m["avg_latency_s"] for m in metrics if m["avg_latency_s"] is not None]
+    out["avg_latency_s"] = sum(lat) / len(lat) if lat else None
+    return out
+
+
 def _finalize(stats):
     if stats["slots"] == 0:
         return {
@@ -336,12 +345,12 @@ def score(args, results_by_task: Dict[str, Dict[str, Any]], task_to_family: Dict
     for family, fstats in family_stats.items():
         required = family_to_tasks[family]
         if required.issubset(per_task.keys()) and fstats["slots"] > 0:
-            per_family[family] = _finalize(fstats)
+            per_family[family] = _macro([per_task[t] for t in sorted(required)])
             per_family[family]["tasks"] = sorted(required)
 
     overall = {}
     if set(task_to_family).issubset(per_task.keys()) and overall_stats["slots"] > 0:
-        overall = _finalize(overall_stats)
+        overall = _macro([per_task[t] for t in sorted(task_to_family)])
 
     _print_report(per_task, per_family, overall, occupancy_k)
 
