@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
     <!-- Bump ?v= whenever stylesheet.css changes, so browsers and GitHub Pages
          don't serve a stale cached copy. -->
-    <link rel="stylesheet" href="stylesheet.css?v=11">
+    <link rel="stylesheet" href="stylesheet.css?v=16">
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 </head>
@@ -97,17 +97,17 @@
                         <div class="column has-text-centered" style="margin-top: 0; margin-bottom: 0;">
                             <div class="publication-links">
                                 <div class="btn-group btn-group-sm main-btn-group">
-                                    <a target="_blank" rel="noopener noreferrer"
+                                    <a rel="noopener noreferrer"
                                         href="https://arxiv.org/pdf/2604.24317"><span class="button is-normal"
                                             onclick="">
                                             <span class="icon"><i class="fas fa-file-pdf"></i></span>&nbsp;&nbsp;Paper
                                         </span></a>
-                                    <a target="_blank" rel="noopener noreferrer"
+                                    <a rel="noopener noreferrer"
                                         href="https://github.com/dibschat/SPOT-Bench"><span class="button is-normal"
                                             onclick="">
                                             <span class="icon"><i class="fab fa-github"></i></span>&nbsp;&nbsp;Code
                                         </span></a>
-                                    <a target="_blank" rel="noopener noreferrer"
+                                    <a rel="noopener noreferrer"
                                         href="https://huggingface.co/datasets/cvml-nus/spot-bench"><span
                                             class="button is-normal" onclick="">
                                             <span class="icon"><img
@@ -164,6 +164,7 @@
                                             <tr>
                                                 <th>#</th>
                                                 <th>Model</th>
+                                                <th class="lb-pp" title="Responses filtered or triggered by hand-set rules outside the model">Output filtering</th>
                                                 <th data-col="abd">ABD</th>
                                                 <th data-col="pnr">PNR</th>
                                                 <th data-col="overall">Overall</th>
@@ -171,9 +172,50 @@
                                         </thead>
                                         <tbody>
                                             <!-- One <tr> per entry. data-* values drive the sort. -->
+                                            <tr data-abd="32.4" data-pnr="14.4" data-overall="23.4">
+                                                <td></td>
+                                                <td>AURA 2.0</td>
+                                                <td class="lb-pp" title="Native">✗</td>
+                                                <td data-col="abd">32.4</td>
+                                                <td data-col="pnr">14.4</td>
+                                                <td data-col="overall">23.4</td>
+                                            </tr>
+                                            <tr data-abd="18.8" data-pnr="10.7" data-overall="14.8">
+                                                <td></td>
+                                                <td>Realtime-Venus</td>
+                                                <td class="lb-pp" title="Native">✗</td>
+                                                <td data-col="abd">18.8</td>
+                                                <td data-col="pnr">10.7</td>
+                                                <td data-col="overall">14.8</td>
+                                            </tr>
+                                            <tr data-abd="10.9" data-pnr="10.2" data-overall="10.6">
+                                                <td></td>
+                                                <td><span class="lb-model">Mage-VL<a class="lb-link" href="https://github.com/dibschat/SPOT-Bench/pull/2" rel="noopener noreferrer" aria-label="Open pull request"><i class="fas fa-external-link-alt"></i></a><span class="lb-pop"><a class="button" href="https://github.com/dibschat/SPOT-Bench/pull/2" rel="noopener noreferrer"><span class="icon"><i class="fab fa-github"></i></span><span>PR #2</span></a></span></span></td>
+                                                <td class="lb-pp" title="Native">✗</td>
+                                                <td data-col="abd">10.9</td>
+                                                <td data-col="pnr">10.2</td>
+                                                <td data-col="overall">10.6</td>
+                                            </tr>
+                                            <tr data-abd="34.2" data-pnr="17.0" data-overall="25.6">
+                                                <td></td>
+                                                <td><span class="lb-model">Mage-VL + Ctrl-SPOT<a class="lb-link" href="https://github.com/dibschat/SPOT-Bench/pull/2" rel="noopener noreferrer" aria-label="Open pull request"><i class="fas fa-external-link-alt"></i></a><span class="lb-pop"><a class="button" href="https://github.com/dibschat/SPOT-Bench/pull/2" rel="noopener noreferrer"><span class="icon"><i class="fab fa-github"></i></span><span>PR #2</span></a></span></span></td>
+                                                <td class="lb-pp"><span class="lb-tick" tabindex="0">✓<span class="lb-rule">repeats dropped</span></span></td>
+                                                <td data-col="abd">34.2</td>
+                                                <td data-col="pnr">17.0</td>
+                                                <td data-col="overall">25.6</td>
+                                            </tr>
+                                            <tr data-abd="45.8" data-pnr="" data-overall="">
+                                                <td></td>
+                                                <td><span class="lb-model">RoboBeats-4B<a class="lb-link" href="https://arxiv.org/abs/2611.00180" rel="noopener noreferrer" aria-label="Open paper"><i class="fas fa-external-link-alt"></i></a><span class="lb-pop"><a class="button" href="https://arxiv.org/abs/2611.00180" rel="noopener noreferrer"><span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span></a></span></span></td>
+                                                <td class="lb-pp"><span class="lb-tick" tabindex="0">✓<span class="lb-rule">threshold readout</span></span></td>
+                                                <td data-col="abd">45.8</td>
+                                                <td data-col="pnr">–</td>
+                                                <td data-col="overall">–</td>
+                                            </tr>
                                             <tr data-abd="22.2" data-pnr="19.5" data-overall="20.9">
                                                 <td></td>
                                                 <td>Ctrl-SPOT (baseline)</td>
+                                                <td class="lb-pp" title="Native">✗</td>
                                                 <td data-col="abd">22.2</td>
                                                 <td data-col="pnr">19.5</td>
                                                 <td data-col="overall">20.9</td>
@@ -181,6 +223,7 @@
                                             <tr data-abd="17.0" data-pnr="15.6" data-overall="16.3">
                                                 <td></td>
                                                 <td>JoyAI-VL-Interaction</td>
+                                                <td class="lb-pp" title="Native">✗</td>
                                                 <td data-col="abd">17.0</td>
                                                 <td data-col="pnr">15.6</td>
                                                 <td data-col="overall">16.3</td>
@@ -188,6 +231,7 @@
                                             <tr data-abd="15.4" data-pnr="14.3" data-overall="14.9">
                                                 <td></td>
                                                 <td>MiniCPM-o 4.5</td>
+                                                <td class="lb-pp" title="Native">✗</td>
                                                 <td data-col="abd">15.4</td>
                                                 <td data-col="pnr">14.3</td>
                                                 <td data-col="overall">14.9</td>
@@ -195,6 +239,7 @@
                                             <tr data-abd="14.2" data-pnr="5.1" data-overall="9.7">
                                                 <td></td>
                                                 <td>MMDuet2</td>
+                                                <td class="lb-pp" title="Native">✗</td>
                                                 <td data-col="abd">14.2</td>
                                                 <td data-col="pnr">5.1</td>
                                                 <td data-col="overall">9.7</td>
@@ -202,6 +247,7 @@
                                             <tr data-abd="10.0" data-pnr="8.1" data-overall="9.1">
                                                 <td></td>
                                                 <td>Qwen2.5-VL (Offline)</td>
+                                                <td class="lb-pp" title="Native">✗</td>
                                                 <td data-col="abd">10.0</td>
                                                 <td data-col="pnr">8.1</td>
                                                 <td data-col="overall">9.1</td>
@@ -209,6 +255,7 @@
                                             <tr data-abd="10.7" data-pnr="7.2" data-overall="9.0">
                                                 <td></td>
                                                 <td>Qwen3-VL (Offline)</td>
+                                                <td class="lb-pp" title="Native">✗</td>
                                                 <td data-col="abd">10.7</td>
                                                 <td data-col="pnr">7.2</td>
                                                 <td data-col="overall">9.0</td>
@@ -216,6 +263,7 @@
                                             <tr data-abd="3.9" data-pnr="2.5" data-overall="3.2">
                                                 <td></td>
                                                 <td>StreamingVLM</td>
+                                                <td class="lb-pp" title="Native">✗</td>
                                                 <td data-col="abd">3.9</td>
                                                 <td data-col="pnr">2.5</td>
                                                 <td data-col="overall">3.2</td>
@@ -269,37 +317,11 @@
                     </div>
 
                 </div>
+
             </div>
         </section>
     </div>
     <!-- End intro row -->
-
-    <section class="section hero shared-eval-section">
-        <div class="eval-canvas-outer">
-            <h2 class="title is-3 has-text-centered" id="eval-section-title">Streaming Evaluation Protocol</h2>
-            <div class="shared-eval-card">
-                <div class="shared-eval-canvas-wrap">
-                    <canvas id="spot-eval-canvas" class="shared-eval-canvas" data-eval-mode="streaming"
-                        aria-label="Animated comparison of streaming and retrospective evaluation"></canvas>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section hero shared-eval-section">
-        <div class="eval-canvas-outer">
-            <h2 class="title is-3 has-text-centered" id="query-section-title">Proactive QA</h2>
-            <div class="shared-eval-card">
-                <div class="shared-eval-canvas-wrap">
-                    <video id="spot-query-video" class="shared-eval-canvas query-loop-video" autoplay muted loop
-                        playsinline preload="auto" disablepictureinpicture tabindex="-1"
-                        aria-label="Looping illustration of retrospective and proactive query types">
-                        <source src="assets/images/pro.mp4" type="video/mp4">
-                    </video>
-                </div>
-            </div>
-        </div>
-    </section>
 
     <div id="streaming-content">
         <section class="section hero benchmark-section">
@@ -336,7 +358,8 @@
                             <p class="benchmark-description">
                                 Detection evaluates a model's general event perception in a streaming setting: can it
                                 identify the exact moment an event occurs or transitions, given only partial
-                                observations up to that point?
+                                observations up to that point? This is ideal for evaluating response timing of
+                                streaming models.
                             </p>
                         </div>
                         <div class="benchmark-task-grid" aria-label="Detection tasks">
@@ -367,8 +390,9 @@
                         <div class="benchmark-copy benchmark-copy-featured">
                             <h3 class="title is-4">Interaction</h3>
                             <p class="benchmark-description">
-                                Interaction evaluates a model’s ability to engage in streaming interactions, producing
-                                temporally grounded and context-aware responses.
+                                Interaction evaluates higher levels of proactivity for streaming agents that engage with
+                                users over long horizons, which requires planning, state tracking and producing temporally
+                                grounded, context-aware responses.
                             </p>
                         </div>
                         <div class="benchmark-task-grid" aria-label="Interaction tasks">
@@ -400,8 +424,9 @@
                         <div class="benchmark-copy benchmark-copy-featured">
                             <h3 class="title is-4">Intervention</h3>
                             <p class="benchmark-description">
-                                Intervention probes proactive behavior, where the model assists a user without
-                                explicit requests by anticipating potential errors or failures.
+                                Intervention evaluates the highest level of proactivity for streaming agents that assist
+                                users without explicit requests, which requires long-horizon monitoring and planning,
+                                anticipating potential mistakes and deciding when to step in.
                             </p>
                         </div>
                         <div class="benchmark-task-grid" aria-label="Intervention tasks">
@@ -471,6 +496,41 @@
             </div>
         </section>
     </div>
+
+    <section class="section hero shared-eval-section">
+        <div class="eval-canvas-outer">
+            <h2 class="title is-3 has-text-centered" id="query-section-title">Proactive QA</h2>
+            <p class="benchmark-intro has-text-centered" id="query-section-intro" style="text-wrap: balance;">
+                The request comes before the event, so the model needs to keep monitoring and respond when
+                sufficient evidence has been acquired.
+            </p>
+            <div class="shared-eval-card">
+                <div class="shared-eval-canvas-wrap">
+                    <video id="spot-query-video" class="shared-eval-canvas query-loop-video" autoplay muted loop
+                        playsinline preload="auto" disablepictureinpicture tabindex="-1"
+                        aria-label="Looping illustration of retrospective and proactive query types">
+                        <source src="assets/images/pro.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section hero shared-eval-section">
+        <div class="eval-canvas-outer">
+            <h2 class="title is-3 has-text-centered" id="eval-section-title">Streaming Evaluation Protocol</h2>
+            <p class="benchmark-intro has-text-centered" id="eval-section-intro" style="max-width: none; text-wrap: balance;">
+                Every response in the stream is scored with Timeliness-F1, so responding too early, too late or
+                too often costs points.
+            </p>
+            <div class="shared-eval-card">
+                <div class="shared-eval-canvas-wrap">
+                    <canvas id="spot-eval-canvas" class="shared-eval-canvas" data-eval-mode="streaming"
+                        aria-label="Animated comparison of streaming and retrospective evaluation"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <section class="section" id="BibTeX" style="padding-bottom: 10px">
         <div class="container is-max-desktop content has-text-justified">
@@ -560,6 +620,8 @@
                 streamingContent.style.display = '';
                 retroContent.style.display = 'none';
                 introRow.style.display = '';
+                document.getElementById('query-section-intro').hidden = false;
+                document.getElementById('eval-section-intro').hidden = false;
             } else {
                 icon.textContent = '►︎';
                 label.textContent = 'Pause-Ask-Play';
@@ -570,6 +632,8 @@
                 streamingContent.style.display = 'none';
                 retroContent.style.display = '';
                 introRow.style.display = 'none';
+                document.getElementById('query-section-intro').hidden = true;
+                document.getElementById('eval-section-intro').hidden = true;
             }
 
             if (window.switchEvalMode) {
@@ -589,7 +653,7 @@
 
             Array.prototype.slice.call(body.rows)
                 .sort(function (a, b) {
-                    return parseFloat(b.dataset[col]) - parseFloat(a.dataset[col]);
+                    return (parseFloat(b.dataset[col]) || -1) - (parseFloat(a.dataset[col]) || -1);
                 })
                 .forEach(function (row, i) {
                     row.classList.toggle('lb-leader', i === 0);
