@@ -3,6 +3,7 @@
 [![Webpage](https://img.shields.io/badge/Webpage-SPOT--Bench-1f883d?logo=googlechrome&style=flat-square)](https://dibschat.github.io/SPOT-Bench)
 [![arXiv](https://img.shields.io/badge/arXiv-2604.24317-b31b1b?logo=arxiv&style=flat-square)](https://arxiv.org/abs/2604.24317)
 [![HuggingFace](https://img.shields.io/badge/HuggingFace-SPOT--Bench-ffd21e?style=flat-square&logo=huggingface)](https://huggingface.co/datasets/cvml-nus/spot-bench)
+[![Leaderboard](https://img.shields.io/badge/Leaderboard-Detection-a5762d?style=flat-square)](https://dibschat.github.io/SPOT-Bench/#Leaderboard)
 
 A fully **proactive** benchmark for **streaming video models** and **interaction models**.
 
@@ -15,11 +16,12 @@ This repository provides official implementation of:
 
 SPOT-Bench requires a streaming model to monitor a live video stream and proactively decide when to respond. Every prediction across the full video is evaluated using the Timeliness-F1 metric.
 
-> [!NOTE]
-> **Detection** tasks (ABD, PNR) are released in full. For **Interaction** (SQA, SPG) and
-> **Intervention** (SI, UI) we release a representative validation set while holding out the test set for an upcoming challenge.
-> Stay tuned for updates on our [webpage](https://dibschat.github.io/SPOT-Bench/).
-> **The Detection Leaderboard is [live](https://dibschat.github.io/SPOT-Bench/#Leaderboard)! Submit a pull request or contact us at dibyadip@u.nus.edu with a link to your paper to be featured on the leaderboard.**
+### 🏆 Detection Leaderboard
+
+> [!TIP]
+> The **Detection Leaderboard** (ABD, PNR) is [live](https://dibschat.github.io/SPOT-Bench/#Leaderboard)!
+> We are continuously looking for new streaming and interaction models to benchmark.
+> To be featured, open an issue or email dibyadip@u.nus.edu with a link to your paper.
 
 ### Release Plan
 
@@ -34,18 +36,25 @@ SPOT-Bench requires a streaming model to monitor a live video stream and proacti
 
 ## Tasks
 
+SPOT-Bench has six proactive streaming tasks divided into three families, with increasing levels of proactivity.
+
 | Family       | Task          | Description                                                                                                 |
 | ------------ | ------------- | ----------------------------------------------------------------------------------------------------------- |
-| Detection    | **ABD** | Action Boundary Detection: detect when a queried action**start**s or **end**                    |
-| Detection    | **PNR** | Point-of-no-return Detection: detect the critical moment when a queried action takes effect                 |
-| Interaction  | **SQA** | Streaming Question Answering: answer once sufficient visual evidence becomes available                      |
-| Interaction  | **SPG** | Streaming Procedural Guidance — provide the next step as the current step nears completion                 |
-| Intervention | **SI**  | Solicited Intervention — intervene when the user hesitates or makes an error while performing a known task |
-| Intervention | **UI**  | Unsolicited Intervention — detect imminent risks, intervene and warn the user                              |
+| Detection    | **ABD** | Action Boundary Detection: Respond only when the queried action boundary begins or ends. |
+| Detection    | **PNR** | Point-of-no-return Detection: Respond only when the queried visual state change occurs. |
+| Interaction  | **SQA** | Streaming Question Answering: Respond once sufficient visual evidence is available to make a correct decision. |
+| Interaction  | **SPG** | Streaming Procedural Guidance: Track procedural progress and proactively cue the next step as the current one nears completion. |
+| Intervention | **SI**  | Solicited Intervention: Intervene during a known task or procedure only when the user hesitates or makes an error. |
+| Intervention | **UI**  | Unsolicited Intervention: Detect imminent risk and intervene early enough to prevent failure, yet restrained enough to avoid disruptive responses. |
 
 ## Benchmark Results
 
 Each cell reports **T-Score@5 / T-F1@5** (%) at 1Hz evaluation frequency.
+
+> [!NOTE]
+> **Detection** (ABD, PNR) is released in full. For **Interaction** (SQA, SPG) and **Intervention** (SI, UI),
+> results are on the released validation sets; the test sets are held out for an upcoming challenge.
+> Stay tuned for updates on our [webpage](https://dibschat.github.io/SPOT-Bench/).
 
 | Model                  | #Frames | PT? | Model Size | ABD       | PNR       | SQA      | SPG      | SI       | UI        | Overall  |
 | ---------------------- | ------- | --- | ---------- | --------- | --------- | -------- | -------- | -------- | --------- | -------- |
@@ -56,6 +65,7 @@ Each cell reports **T-Score@5 / T-F1@5** (%) at 1Hz evaluation frequency.
 | MMDuet2 + StreamingVLM | 2fps    | ✅  | 3B         | 11.5/13.8 | 0.9/1.6   | 13.7/3.9 | 2.9/4.0  | 2.5/4.5  | 22.4/9.4  | 9.0/6.2  |
 | MiniCPM-o 4.5          | 2fps    | ✅  | 9B         | 11.5/15.4 | 12.1/14.3 | 7.8/7.2  | 3.1/5.2  | 0.0/0.0  | 19.4/6.7  | 9.0/8.1  |
 | JoyAI-VL-Interaction   | 2fps    | ✅  | 8B+4B      | 15.3/17.0 | 32.2/15.6 | 21.2/5.9 | 8.1/6.9  | 5.0/2.3  | 22.8/10.2 | 17.4/9.7 |
+| [AURA 2.0](https://github.com/aurateam2026/Aura2.0) (memory off) | 2fps    | ✅  | 9B         | 41.2/34.0 | 25.3/16.6 | 8.3/4.3  | 30.0/29.4 | 5.8/1.8  | 17.5/4.0  | 21.4/15.0 |
 
 ## Data
 
