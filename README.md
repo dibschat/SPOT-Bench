@@ -16,9 +16,14 @@ This repository provides official implementation of:
 
 SPOT-Bench requires a streaming model to monitor a live video stream and proactively decide when to respond. Every prediction across the full video is evaluated using the Timeliness-F1 metric.
 
+> [!IMPORTANT]
+> **Detection** tasks (ABD, PNR) are released in full. For **Interaction** (SQA, SPG) and
+> **Intervention** (SI, UI) we release a representative validation set while holding out the test set for an upcoming challenge.
+> Stay tuned for updates on our [webpage](https://dibschat.github.io/SPOT-Bench/).
+
 ### 🏆 Detection Leaderboard
 
-> [!TIP]
+> [!NOTE]
 > The **Detection Leaderboard** (ABD, PNR) is [live](https://dibschat.github.io/SPOT-Bench/#Leaderboard)!
 > We are continuously looking for new streaming and interaction models to benchmark.
 > To be featured, open an issue or email dibyadip@u.nus.edu with a link to your paper.
@@ -49,12 +54,7 @@ SPOT-Bench has six proactive streaming tasks divided into three families, with i
 
 ## Benchmark Results
 
-Each cell reports **T-Score@5 / T-F1@5** (%) at 1Hz evaluation frequency.
-
-> [!NOTE]
-> **Detection** (ABD, PNR) is released in full. For **Interaction** (SQA, SPG) and **Intervention** (SI, UI),
-> results are on the released validation sets; the test sets are held out for an upcoming challenge.
-> Stay tuned for updates on our [webpage](https://dibschat.github.io/SPOT-Bench/).
+Each cell reports **T-Score@5 / T-F1@5** (%) at 1Hz evaluation frequency. Results below are for the released sets, i.e., the full Detection family and the validation sets for Interaction and Intervention.
 
 | Model                  | #Frames | PT? | Model Size | ABD       | PNR       | SQA      | SPG      | SI       | UI        | Overall  |
 | ---------------------- | ------- | --- | ---------- | --------- | --------- | -------- | -------- | -------- | --------- | -------- |
