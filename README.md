@@ -65,7 +65,8 @@ Each cell reports **T-Score@5 / T-F1@5** (%) at 1Hz evaluation frequency. Result
 | MMDuet2 + StreamingVLM | 2fps    | ✅  | 3B         | 11.5/13.8 | 0.9/1.6   | 13.7/3.9 | 2.9/4.0  | 2.5/4.5  | 22.4/9.4  | 9.0/6.2  |
 | MiniCPM-o 4.5          | 2fps    | ✅  | 9B         | 11.5/15.4 | 12.1/14.3 | 7.8/7.2  | 3.1/5.2  | 0.0/0.0  | 19.4/6.7  | 9.0/8.1  |
 | JoyAI-VL-Interaction   | 2fps    | ✅  | 8B+4B      | 15.3/17.0 | 32.2/15.6 | 21.2/5.9 | 8.1/6.9  | 5.0/2.3  | 22.8/10.2 | 17.4/9.7 |
-| [AURA 2.0](https://github.com/aurateam2026/Aura2.0) (memory off) | 2fps    | ✅  | 9B         | 41.2/34.0 | 25.3/16.6 | 8.3/4.3  | 30.0/29.4 | 5.8/1.8  | 17.5/4.0  | 21.4/15.0 |
+| [AURA 2.0](https://github.com/aurateam2026/Aura2.0) (memory off) | 2fps    | ✅  | 9B         | 41.2/34.0 | 25.3/16.6 | 12.1/6.2 | 30.0/29.4 | 4.2/1.3  | 26.6/6.2  | 23.2/15.6 |
+| [MIRAGE](https://arxiv.org/abs/2612.11602) | 2fps | ✅ | 9B | 20.0/25.5 | 18.5/20.8 | 14.4/14.7 | 16.2/17.3 | 4.7/4.1 | 21.7/5.8 | 15.9/14.7 |
 
 ## Data
 
@@ -88,11 +89,13 @@ data/
 
 ## Installation
 
-Clone the two baseline repos anywhere:
+Clone the upstream repositories for the models you plan to run.
 
 ```bash
 git clone https://github.com/mit-han-lab/streaming-vlm.git
 git clone https://github.com/yellow-binary-tree/MMDuet2.git
+git clone https://github.com/aurateam2026/Aura2.0.git
+git clone https://github.com/kyutai-labs/mirage.git
 ```
 
 #### StreamingVLM \& MMDuet2

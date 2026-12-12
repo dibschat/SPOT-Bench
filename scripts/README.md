@@ -65,6 +65,22 @@ export JOYAI_VL_API_BASE=http://127.0.0.1:8070/v1
 python inference.py --task PNR --model JoyAI_VL --result_dir results/JoyAI_VL
 ```
 
+### MIRAGE and AURA 2.0
+
+Follow [kyutai-labs/mirage](https://github.com/kyutai-labs/mirage/tree/07488e44234fe8f19e53de6623a726e12cf33d3b) and [aurateam2026/Aura2.0](https://github.com/aurateam2026/Aura2.0/tree/3875737e8d56a538bdfc83f417c56444d96f5752) to install their inference environments.
+
+```bash
+# In the MIRAGE environment
+python inference.py --task PNR --model MIRAGE --model_path /path/to/MIRAGE-9B \
+  --result_dir results/MIRAGE
+
+# In the AURA 2.0 environment (tested with vLLM 0.30.0)
+python -m pip install decord==0.6.0
+export AURA_ROOT=/path/to/Aura2.0
+python inference.py --task PNR --model AURA2 --model_path /path/to/AURA_2 \
+  --result_dir results/AURA2
+```
+
 To run inference on all six tasks at once:
 
 ```bash

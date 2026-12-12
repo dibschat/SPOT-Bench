@@ -7,6 +7,8 @@ MODEL_REGISTRY = {
     "QwenVL": ("model_wrappers.qwen_vl", "QwenVL"),
     "CtrlSPOT": ("model_wrappers.ctrl_spot", "CtrlSPOT"),
     "MiniCPM_o": ("model_wrappers.minicpmo", "MiniCPM_o"),
+    "MIRAGE": ("model_wrappers.mirage", "MIRAGE"),
+    "AURA2": ("model_wrappers.aura", "AURA2"),
     # register your model here, e.g.:
     # "MyModel": ("model_wrappers.mymodel", "MyModel"),
 }
